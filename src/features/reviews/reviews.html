@@ -1,0 +1,35 @@
+<section id="omdomen" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="text-sky-500 text-xs font-semibold tracking-widest uppercase">Omdömen</span>
+      <h2 class="text-4xl md:text-5xl font-black text-slate-900 mt-3 mb-4">Vad våra kunder säger</h2>
+      <p class="text-slate-500 max-w-lg mx-auto leading-relaxed">
+        Vi är stolta över varje genomfört uppdrag.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      @for (review of reviews; track review.name) {
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col gap-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="flex gap-0.5">
+            @for (star of [1,2,3,4,5]; track star) {
+              <span class="text-amber-400 text-base">★</span>
+            }
+          </div>
+          <p class="text-slate-700 text-sm leading-relaxed flex-1 italic">"{{ review.text }}"</p>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+            <div class="w-9 h-9 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+              {{ review.name.charAt(0) }}
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-slate-900">{{ review.name }}</div>
+              <div class="text-xs text-slate-400">{{ review.location }} · {{ review.service }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

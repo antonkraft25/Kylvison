@@ -1,0 +1,33 @@
+<section id="tjanster" class="py-24 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="text-sky-500 text-xs font-semibold tracking-widest uppercase">Tjänster</span>
+      <h2 class="text-4xl md:text-5xl font-black text-slate-900 mt-3 mb-4">Vad vi erbjuder</h2>
+      <p class="text-slate-500 max-w-lg mx-auto leading-relaxed">
+        Från nyinstallation till löpande underhåll – vi har kompetensen för alla dina behov.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      @for (service of services; track service.title) {
+        <div class="bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="w-14 h-14 flex items-center justify-center bg-slate-50 border border-slate-200 rounded-xl text-3xl mb-5">
+            {{ service.icon }}
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">{{ service.title }}</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-6">{{ service.description }}</p>
+          <ul class="flex flex-col gap-2.5 pt-5 border-t border-slate-100">
+            @for (item of service.items; track item) {
+              <li class="flex items-center gap-2.5 text-sm text-slate-700 font-medium">
+                <svg class="text-sky-500 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
